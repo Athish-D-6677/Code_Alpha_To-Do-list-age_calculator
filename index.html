@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DayPlanner — Tasks</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a href="index.html" class="nav-title">DayPlanner</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Tasks</a>
+      <a href="age.html" class="nav-link">Age Calculator</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="card">
+      <h1 class="section-heading">My Tasks</h1>
+
+      <div class="todo-input-row">
+        <input type="text" id="task-input" placeholder="Add a new task…" maxlength="200" />
+        <button class="btn-primary" onclick="addTask()">Add Task</button>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('active', this)">Active</button>
+        <button class="filter-btn" onclick="setFilter('completed', this)">Completed</button>
+      </div>
+
+      <ul id="task-list"></ul>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No tasks here. Add one above!</p>
+      </div>
+
+      <div class="todo-footer">
+        <span id="task-counter">0 tasks remaining</span>
+        <button class="btn-clear hidden" id="clear-btn" onclick="clearCompleted()">Clear Completed</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/tasks.js"></script>
+</body>
+</html>
